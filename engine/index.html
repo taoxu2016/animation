@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How computers really work</title>
+<meta name="description" content="Interactive 3D film of a desktop computer coming apart into motherboard, processor, graphics card, memory, drive, cooler, power supply and case, with light running along the connections. Play or scrub eight chapters, dive to a single transistor and watch gates add two numbers, orbit the camera, hide or open parts, read labelled facts, and adjust every model in a component workshop. Dark studio look. Also: exploded view, PC anatomy, computer architecture explainer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="lib/ui/player.css">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<header class="top">
+  <h1>How computers really work</h1>
+  <nav aria-label="Views">
+    <a href="#computer">Computer</a>
+    <a href="#switch">Switch</a>
+    <a href="#adder">Sum</a>
+    <a href="#workshop">Workshop</a>
+  </nav>
+</header>
+<main id="player" class="player"></main>
+<main id="workshop" class="player" hidden></main>
+<div id="wait" class="wait" role="status"><p id="status">Loading the 3D engine</p></div>
+<script type="importmap">{"imports":{
+  "three":"./vendor/three/build/three.module.js",
+  "three/addons/":"./vendor/three/addons/"
+}}</script>
+<script type="module" src="app/main.js"></script>
+<script>
+{
+  // If the engine never arrives, say so instead of leaving a dark page.
+  const say = (t) => { document.getElementById('status').textContent = t; };
+  addEventListener('error', (e) => { if (!window.started) say(e.target?.tagName === 'SCRIPT' ? 'The 3D library could not be loaded. Check the connection and reload.' : `Something stopped the scene from starting: ${e.message || 'unknown error'}`); }, true);
+}
+</script>
+</body>
+</html>
